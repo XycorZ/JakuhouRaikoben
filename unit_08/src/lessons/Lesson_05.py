@@ -11,7 +11,25 @@ def no_paths(x,y):
     return no_paths(x-1, y) + no_paths(x, y-1)
 
 def no_paths_memo(x, y, memo):
-  pass
+  position = (x,y)
+  if position in memo:
+    return memo[position]
+
+  if x == 0 and y == 0:
+    val = 1
+  elif x ==  0:
+    val =  no_paths_memo(0,y-1,memo)
+  elif y == 0:
+    val =  no_paths_memo(x-1,0,memo)
+  else:
+    val = no_paths_memo(x-1,y,memo) + no_paths_memo(x,y-1,memo)
+
+  memo[position] = val
+  return val
+
+
+
+  
 
 
 if __name__ == "__main__":

@@ -1,6 +1,13 @@
 def logger(func):
-    # write your code here
-    return func
+    def inner(*args,**kwargs):
+        print("Logging function...")
+        print(f"The functions name is {func.__name__}")
+        print("Calling the function...")
+        func(*args,**kwargs)
+        print("Ending logging...")
+    return inner
+
+    
 
 @logger
 def funky_func(x, y, z=1):
