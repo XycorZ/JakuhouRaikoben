@@ -1,9 +1,17 @@
 def and_many(*args):
-  pass
-
+  if False in args:
+    return False
+  else:
+    return True
 
 def or_many(*args):
-  pass
+  if all(args) == False:
+    if True in args:
+      return True
+    else:
+      return False
+  else:
+    return True
 
 
 if __name__ == "__main__":

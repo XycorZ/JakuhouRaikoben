@@ -6,7 +6,18 @@ def find_best_path(grid):
 
 # recursive method
 def find_best_path_rec(x, y, grid):
-  pass
+  total = 0
+  pos = (x,y)
+  val = total + find_best_path_rec(x,y,grid)
+  
+  return val   
+
+
+  
+  
+
+  
+  
 
 if __name__ == "__main__":
   grid = {
@@ -37,7 +48,7 @@ if __name__ == "__main__":
     (4,3): 2
   }
   
-  print(find_best_path(grid)) # should return 15
+  # print(find_best_path(grid)) # should return 15
   
   # efficiency test
   # ---------------
