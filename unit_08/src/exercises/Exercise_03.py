@@ -7,10 +7,18 @@ def find_best_path(grid):
 # recursive method
 def find_best_path_rec(x, y, grid):
   total = 0
-  pos = (x,y)
-  val = total + find_best_path_rec(x,y,grid)
+  x = x-4
+  y = y-4
+  if (x,y) not in grid.keys(): 
+    return total + 0
+  else:
+    if grid[(x+1,y)]>grid[x,y+1]:
+      val= total + find_best_path_rec(x+1,y,grid)
+    elif grid[(x,y+1)]>grid[x+1,y]:
+      val= total + find_best_path_rec(x,y+1,grid)
+    
   
-  return val   
+   
 
 
   
