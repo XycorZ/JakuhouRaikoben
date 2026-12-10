@@ -14,7 +14,7 @@ def no_paths_memo(x, y, memo):
   position = (x,y)
   if position in memo:
     return memo[position]
-
+  
   if x == 0 and y == 0:
     val = 1
   elif x ==  0:

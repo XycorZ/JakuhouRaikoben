@@ -11,6 +11,5 @@ print("hello world")
 print("Hello World!")
 
 # The following lines cause a TypeError
-int1 = 100
-int2 = 10
+int1,int2 = 100,10
 print(int1 / int2)

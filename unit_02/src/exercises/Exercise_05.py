@@ -2,6 +2,5 @@
 # Do not rename or remove this file
 import math
 
-length = float(input("Please enter the length of the wall:\n"))
-height = float(input("Please enter the height of the wall:\n"))
+length,height = float(input("Please enter the length of the wall:\n")) , float(input("Please enter the height of the wall:\n"))
 print(f"You require {math.ceil((length*height)/20)} cans of paint.")

@@ -5,27 +5,48 @@ def find_best_path(grid):
   return find_best_path_rec(grid["size"][0] - 1, grid["size"][1] - 1, grid)
 
 # recursive method
-def find_best_path_rec(x, y, grid):
-  total = 0
-  x = x-4
-  y = y-4
-  if (x,y) not in grid.keys(): 
-    return total + 0
+def find_best_path_rec(x, y, grid, memo = None):
+  if memo == None:
+    memo = {}
+
+  position = (x,y)
+  val = top_pos = left_pos = 0
+
+  if x == 0 and y == 0 :
+    return 0 
+  
+  if position in memo:
+    return memo[position]
   else:
-    if grid[(x+1,y)]>grid[x,y+1]:
-      val= total + find_best_path_rec(x+1,y,grid)
-    elif grid[(x,y+1)]>grid[x+1,y]:
-      val= total + find_best_path_rec(x,y+1,grid)
-    
-  
-   
+    if position in grid.keys():
+      val += grid[position]
+    else:
+      val += 0
+
+  if x>0:
+    top_pos = find_best_path_rec(x-1,y,grid,memo)
+  if y>0:
+    left_pos = find_best_path_rec(x,y-1,grid,memo) 
+
+  val += max(top_pos,left_pos)
+  memo[position] = val
+  return val
 
 
-  
-  
 
-  
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 if __name__ == "__main__":
   grid = {
@@ -56,32 +77,32 @@ if __name__ == "__main__":
     (4,3): 2
   }
   
-  # print(find_best_path(grid)) # should return 15
+  print(find_best_path(grid)) # should return 15
   
-  # efficiency test
-  # ---------------
-  # uncomment the code below to test with a 100 by 100 grid (uncomment a selection using Ctrl + r on windows or Cmd + r on a Mac)
-  # this should complete in a fraction of a second, to pass the test you will need it to complete in less that 1 second
+# efficiency test
+# ---------------
+# uncomment the code below to test with a 100 by 100 grid (uncomment a selection using Ctrl + r on windows or Cmd + r on a Mac)
+# this should complete in a fraction of a second, to pass the test you will need it to complete in less that 1 second
 
-  # grid = {
-  #   "size": (99,99),
-  #   (1,0): 1,
-  #   (1,1): 3,
-  #   (1,2): 2,
-  #   (1,5): 3,
-  #   (2,0): 2,
-  #   (2,1): 3,
-  #   (2,2): 2,
-  #   (2,3): 1,
-  #   (3,1): 3,
-  #   (3,5): 2,
-  #   (4,1): 3,
-  #   (4,3): 2,
-  #   (98,98): 3
-  # }
-  # start_time = timeit.default_timer()
-  # print(find_best_path(grid)) # should return and print 18
-  # end_time = timeit.default_timer()
+grid = {
+  "size": (99,99),
+  (1,0): 1,
+  (1,1): 3,
+  (1,2): 2,
+  (1,5): 3,
+  (2,0): 2,
+  (2,1): 3,
+  (2,2): 2,
+  (2,3): 1,
+  (3,1): 3,
+  (3,5): 2,
+  (4,1): 3,
+  (4,3): 2,
+  (98,98): 3
+}
+start_time = timeit.default_timer()
+print(find_best_path(grid)) # should return and print 18
+end_time = timeit.default_timer()
 
-  # time_taken = end_time - start_time
-  # print(time_taken)
+time_taken = end_time - start_time
+print(time_taken)
